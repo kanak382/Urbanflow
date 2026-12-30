@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Public Transport Route Finder</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">PT</div>
+            <div>
+                <h2>TransitFlow</h2>
+                <span>Public Transport Route Finder</span>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Sample Network
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <p class="eyebrow">SMART JOURNEY PLANNER</p>
+            <h1>Find your best route.</h1>
+            <p>
+                Plan your journey using bus and metro connections.
+                Compare routes based on stops and travel time.
+            </p>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section class="dashboard">
+
+            <!-- Left Panel: Route Search -->
+            <div class="search-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Plan your journey</h2>
+                        <p>Enter your starting point and destination.</p>
+                    </div>
+                    <span class="panel-icon">↗</span>
+                </div>
+
+                <form id="routeForm">
+
+                    <div class="form-group">
+                        <label for="source">FROM</label>
+                        <select id="source" required>
+                            <option value="">Select starting stop</option>
+                        </select>
+                    </div>
+
+                    <div class="swap-row">
+                        <span>↓</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">TO</label>
+                        <select id="destination" required>
+                            <option value="">Select destination</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="algorithm">ROUTE PREFERENCE</label>
+                        <select id="algorithm">
+                            <option value="dijkstra">Least Travel Time (Dijkstra)</option>
+                            <option value="bfs">Fewest Stops (BFS)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="penalty">LINE CHANGE PENALTY</label>
+                        <div class="penalty-control">
+                            <input
+                                type="number"
+                                id="penalty"
+                                value="5"
+                                min="0"
+                                max="60"
+                            >
+                            <span>minutes</span>
+                        </div>
+                        <small>
+                            Extra cost considered when changing transport lines.
+                        </small>
+                    </div>
+
+                    <button type="submit" id="findRouteBtn">
+                        Find Best Route <span>→</span>
+                    </button>
+
+                </form>
+
+                <!-- Route Result -->
+                <div id="result" class="result-container">
+                    <div class="empty-result">
+                        <div class="empty-icon">⌖</div>
+                        <h3>Your journey starts here</h3>
+                        <p>Select two stops to find a suitable route.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Panel: Network Map -->
+            <div class="map-panel">
+
+                <div class="map-heading">
+                    <div>
+                        <h2>Transport Network</h2>
+                        <p>Bus and metro connectivity overview</p>
+                    </div>
+
+                    <span class="map-tag">NETWORK MAP</span>
+                </div>
+
+                <div class="map-legend">
+                    <span><i class="legend-line metro"></i> Metro</span>
+                    <span><i class="legend-line bus"></i> Bus</span>
+                    <span><i class="legend-dot"></i> Stops</span>
+                </div>
+
+                <div id="networkMap" class="network-map">
+                    <div class="map-placeholder">
+                        <div class="map-placeholder-icon">◎</div>
+                        <h3>Network map will appear here</h3>
+                        <p>The connected bus and metro routes will be displayed here.</p>
+                    </div>
+                </div>
+
+                <div class="map-footer">
+                    <span>25 Transport Stops</span>
+                    <span>2 Metro Lines</span>
+                    <span>5 Bus Routes</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>TransitFlow — Public Transport Route Finder</p>
+            <p>Powered by Graph Theory, BFS and Dijkstra's Algorithm</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="data.js"></script>
+    <script src="router.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
